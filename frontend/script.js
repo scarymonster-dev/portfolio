@@ -44,35 +44,30 @@ projects.forEach((p, i) => {
       <h2>${p.title}</h2>
       <button class="btn">Deep dive →</button>
     </div>`;
-  s.querySelector("button").onclick = () => {
-    $("title").textContent = p.title;
-    $("desc").textContent = p.desc;
-    $("tech").textContent = "Built with: " + p.tech;
-    $("box").showModal();
-  };
+  s.querySelector("button").onclick = () => window.open(`project.html?id=${i}`, "_blank");
   $("cases").append(s);
   seen.observe(s);
 });
 
-// Contact form -> backend
+// Contact form: sends messages to Gmail through Web3Forms
 $("form").onsubmit = async e => {
   e.preventDefault();
   const form = e.target;
   $("status").textContent = "Sending…";
   try {
-    const res = await fetch("/api/contact", {
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        access_key: "6a923a30-7a91-435c-8f9f-8c87397d5671",
+        subject: "New message from your portfolio",
+        ...Object.fromEntries(new FormData(form))
+      })
     });
     if (!res.ok) throw new Error();
     form.reset();
     $("status").textContent = "Message sent. Thank you!";
   } catch {
-    $("status").textContent = "Couldn’t send. Please message me on LinkedIn.";
+    $("status").textContent = "Couldn’t send. Please email me instead.";
   }
 };
-// Deep dive opens the full project page
-document.querySelectorAll(".case button").forEach((button, i) => {
-  button.onclick = () => window.open(`project.html?id=${i}`, "_blank");
-});
