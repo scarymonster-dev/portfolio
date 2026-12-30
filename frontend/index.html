@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsh Sinha | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,wght@1,900&family=Montserrat:wght@500;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"><span>A<b>S</b></span></div>
+
+<nav>
+  <a class="logo" href="#about">A<b>S</b></a>
+  <div class="pill"><a href="#cases">Projects</a><a href="#skills">About me</a><a href="#contact">Contact</a></div>
+  <div class="social"><a href="https://github.com/scarymonster-dev" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/arsh-sinha-643494313/" target="_blank" rel="noopener">LinkedIn</a></div>
+</nav>
+
+<header id="about">
+  <div id="wall" aria-hidden="true"></div>
+  <h1>Arsh <em>Sinha</em></h1>
+  <p class="college">Studying at <em>VIT Chennai</em></p>
+  <p>AI, computer vision, cloud and software systems</p>
+  <a class="explore" href="#cases">Explore ↓</a>
+</header>
+
+<main id="cases"></main>
+
+<section id="skills">
+  <h2>About me</h2>
+  <p>I’m a 3rd-year B.Tech student who likes turning ideas into working projects.</p>
+  <p><b>Languages:</b> Python, C, C++, JavaScript, TypeScript, SQL, MATLAB</p>
+  <p><b>AI and vision:</b> Scikit-learn, YOLO, OpenCV, MediaPipe, LangChain, RAG</p>
+  <p><b>Web and cloud:</b> React, FastAPI, Flask, AWS, Docker</p>
+</section>
+
+<section id="contact">
+  <h2>Say hello</h2>
+  <form id="form">
+    <input name="name" placeholder="Your name" aria-label="Your name" required maxlength="80">
+    <input name="email" type="email" placeholder="Your email" aria-label="Your email" required maxlength="120">
+    <textarea name="message" placeholder="Your message" aria-label="Your message" rows="5" required maxlength="1500"></textarea>
+    <button class="btn">Send message</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+
+<dialog id="box">
+  <h3 id="title"></h3><p id="desc"></p><p id="tech"></p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<script src="projects.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

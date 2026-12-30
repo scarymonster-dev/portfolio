@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project | Arsh Sinha</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero{background:#000;color:#fff;padding:12vh 8vw;border-bottom:10px solid var(--red)}
+  .hero h1{font-size:clamp(3rem,9vw,7rem);rotate:none;text-shadow:6px 6px 0 var(--red);margin-bottom:1.5rem;animation:rise .8s both}
+  .hero p{max-width:65ch;animation:rise .8s .15s both}
+  .page{max-width:1000px;margin:auto;padding:4vh 6vw 10vh}
+  .page section{margin-top:3.5rem;animation:rise .8s .3s both}
+  .page h2{font:2.2rem Anton,sans-serif;text-transform:uppercase;margin-bottom:1rem}
+  .big{font-size:1.3rem;border-left:10px solid var(--red);padding-left:1.2rem}
+  #steps{list-style:none;counter-reset:n;display:grid;gap:1.2rem}
+  #steps li{counter-increment:n;display:flex;align-items:center;gap:1.2rem;padding:1.2rem;border:2px solid #000;border-radius:1rem;box-shadow:8px 8px 0 var(--red);transition:translate .3s}
+  #steps li:hover{translate:10px 0}
+  #steps li::before{content:counter(n);font:2.4rem Anton,sans-serif;color:var(--red)}
+  #features,#future{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+  #features li{background:#000;color:#fff;border-radius:1rem;padding:1.3rem;font-weight:800}
+  #future li{border:2px dashed #000;border-radius:1rem;padding:1.3rem}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="index.html">AS</a><a href="index.html#cases">← All projects</a></nav>
+<div class="hero">
+  <p class="tags" id="group"></p>
+  <h1 id="title"></h1>
+  <p id="desc"></p>
+</div>
+<main class="page">
+  <section><h2>What it is</h2><p id="overview"></p></section>
+  <section><h2>What it helps with</h2><p class="big" id="problem"></p></section>
+  <section><h2>How it works</h2><ol id="steps"></ol></section>
+  <section><h2>Key features</h2><ul id="features"></ul></section>
+  <section><h2>Future scope</h2><ul id="future"></ul></section>
+  <section><h2>Built with</h2><p id="tech"></p></section>
+</main>
+<script src="projects.js"></script>
+<script src="details.js"></script>
+</body>
+</html>
